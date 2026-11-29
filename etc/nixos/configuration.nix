@@ -317,13 +317,13 @@ in
       openDefaultPorts = false;
       settings = {
         devices = {
-          "SM-A528B" = {
+          "POCO X6 Pro" = {
             autoAcceptFolders = true;
-            id = "QHXWC4X-SFUJA2W-HKWVPKK-EMZMTRM-XXAM6OL-Y5NAZ6E-4G25RN7-OSOKNAL";
+            id = "EN2B3RC-XUKSYFH-ZVKL6Y7-NSZ3KG2-JU66USA-LEJ5LMP-PRZT77D-GQAWRQI";
           };
-          "SM-A528B (termux)" = {
+          "POCO X6 Pro (termux)" = {
             autoAcceptFolders = false;
-            id = "Y7NAMYA-C42HHCT-OCLFU7R-ENJLJYZ-XNNTCFJ-IZNLBUC-POGTD4I-FI6RWQH";
+            id = "ZSJOOGY-JXQ5W34-DRYURA5-SWLSQYP-GEF5BDS-K3SV7EN-QRZFDJ5-YBD4QQT";
           };
         };
         folders =
@@ -333,7 +333,7 @@ in
               value = {
                 label = baseNameOf key;
                 id = baseNameOf key;
-                devices = [ "SM-A528B" ];
+                devices = [ "POCO X6 Pro" ];
                 versioning = {
                   type = "trashcan";
                   params.cleanoutDays = "14";
@@ -353,7 +353,7 @@ in
               "${home}/code/Android/repos/" = {
                 id = "repos";
                 label = "repos";
-                devices = [ "SM-A528B (termux)" ];
+                devices = [ "POCO X6 Pro (termux)" ];
                 versioning = null;
               };
             };
