@@ -33,6 +33,7 @@
 .config/htop/
 .config/keepassxc/
 .config/libreoffice/
+.config/LearnHarness/
 .config/lsp-plugins/
 .config/menus/
 .config/mpd/
