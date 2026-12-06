@@ -194,6 +194,8 @@ in
   };
 
   services = {
+    fprintd.enable = true;
+
     displayManager = {
       sessionPackages = [ mahoganySession ];
       defaultSession = "mahogany";
@@ -466,6 +468,14 @@ in
         }
       ];
     };
+
+    pam.services =
+      lib.genAttrs [ "doas" "login" "polkit-1" "swaylock" ] (_: {
+        rules.auth.fprintd.settings = {
+          max-tries = 1;
+          timeout = 10;
+        };
+      });
     polkit.enable = true;
     rtkit.enable = true;
     sudo.enable = false;
