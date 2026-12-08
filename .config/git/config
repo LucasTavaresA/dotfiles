@@ -46,4 +46,4 @@
 
 [push]
 	autoSetupRemote = true
-	followTags = true
+	followTags = false
