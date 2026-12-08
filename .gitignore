@@ -7,6 +7,7 @@
 .config/btop/
 .config/cabal/
 .config/chromium/
+.config/chromium-headless/
 .config/cni/
 .config/coc/
 .config/csharp.history

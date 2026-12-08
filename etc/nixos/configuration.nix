@@ -320,14 +320,14 @@ in
               "/documentos" = { };
               "/media/imagens" = { };
             }
-            // {
-              "${home}/code/Android/repos/" = {
-                id = "repos";
-                label = "repos";
-                devices = [ "POCO X6 Pro (termux)" ];
-                versioning = null;
-              };
+          // {
+            "${home}/code/Android/repos/" = {
+              id = "repos";
+              label = "repos";
+              devices = [ "POCO X6 Pro (termux)" ];
+              versioning = null;
             };
+          };
       };
     };
 
@@ -469,13 +469,12 @@ in
       ];
     };
 
-    pam.services =
-      lib.genAttrs [ "doas" "login" "polkit-1" "swaylock" ] (_: {
-        rules.auth.fprintd.settings = {
-          max-tries = 1;
-          timeout = 10;
-        };
-      });
+    pam.services = lib.genAttrs [ "doas" "login" "polkit-1" "swaylock" ] (_: {
+      rules.auth.fprintd.settings = {
+        max-tries = 1;
+        timeout = 10;
+      };
+    });
     polkit.enable = true;
     rtkit.enable = true;
     sudo.enable = false;
