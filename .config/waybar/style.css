@@ -8,8 +8,14 @@
 }
 
 #waybar {
-  background-color: #282828;
-  color: #d5c4a1;
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #ffffff66;
+}
+
+/* https://github.com/Alexays/Waybar/issues/3492 */
+window#waybar.hidden {
+    background-color: transparent;
 }
 
 #workspaces button {
