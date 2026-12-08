@@ -3,7 +3,6 @@ local vg = vim.g
 local nv = { "n", "v" }
 local nvi = { "n", "v", "i" }
 local nvit = { "n", "v", "i", "t" }
-local vi = { "v", "i" }
 local ni = { "n", "i" }
 vg.mapleader = " "
 vg.maplocalleader = " "
@@ -107,6 +106,15 @@ Keymaps({
 	{ "n", "cx",               ToggleCheckbox },
 	{ nv, "<C-c>",            "S", },
 	{ "i", "<C-c>",            "<C-o>S", },
+	-- incremental selection
+	{ 'n', '<S-k>',            ':normal van<cr>',                          { noremap = true, silent = true } },
+	{ 'v', '<S-k>', function()
+		vim.api.nvim_feedkeys('an', 'v', false)
+	end },
+	{ 'n', '<S-j>', ':normal vin<cr>', { noremap = true, silent = true } },
+	{ 'v', '<S-j>', function()
+		vim.api.nvim_feedkeys('in', 'v', false)
+	end }
 })
 
 -- fecha buffers de ajuda

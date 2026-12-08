@@ -33,13 +33,6 @@ return {
 					max_lines = 3, -- How many lines the window should span. Values <= 0 mean no limit.
 				},
 			},
-			{
-				'daliusd/incr.nvim',
-				opts = {
-					incr_key = "<S-k>",
-					decr_key = "<S-j>",
-				},
-			},
 		},
 		config = function()
 			require("nvim-treesitter").install({
