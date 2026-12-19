@@ -809,9 +809,30 @@ in
         (
           let
             sanitize = false;
+
+            libinputBugged =
+              lib.versionAtLeast pkgs.libinput.version "1.32.901"
+              && lib.versionOlder pkgs.libinput.version "1.33.1";
+
+            # Bug with a libinput assert Fixed in 1.33.1:
+            # https://gitlab.freedesktop.org/libinput/libinput/-/issues/1389
+            libinput =
+              lib.throwIf (!libinputBugged)
+                (Color yellow "libinput is ${pkgs.libinput.version}, it doesn't need the tp_tap_handle_state fix anymore, remove it from configuration.nix")
+                (
+                  pkgs.libinput.overrideAttrs (prev: {
+                    patches = (prev.patches or [ ]) ++ [
+                      (pkgs.fetchpatch {
+                        url = "https://gitlab.freedesktop.org/libinput/libinput/-/commit/f3260513579a30495c2234e98864435428dbeab9.patch";
+                        includes = [ "src/evdev-mt-touchpad-tap.c" ];
+                        hash = "sha256-cttMuce1t8hVF/blPrz8ztUyKCreQs5c0cCpaPObT6M=";
+                      })
+                    ];
+                  })
+                );
           in
           pkgs.callPackage ./mahogany.nix {
-            inherit sanitize;
+            inherit sanitize libinput;
             # localSrc = /. + "${home}/code/mahogany/mahogany";
             # localRev = null;
             patches = /. + "${home}/code/mahogany/patches";
@@ -820,7 +841,7 @@ in
             skipInitFile = false;
             runTests = true;
             wlroots_0_20 = pkgs.callPackage ./wlroots.nix {
-              wlroots = pkgs.wlroots_0_20;
+              wlroots = pkgs.wlroots_0_20.override { inherit libinput; };
               inherit sanitize;
               trace = true;
               patches = /. + "${home}/code/mahogany/wlroots_patches";
